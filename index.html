@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0620" />
+<title>Happy New Year, Oun Somlanh 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Kantumruy Pro',system-ui,-apple-system,sans-serif;
+    background:#05020f;color:#fff;
+    min-height:100vh;min-height:100dvh;
+    overflow:hidden;display:grid;place-items:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* ---------- BACKGROUND ---------- */
+  .bg{
+    position:fixed;inset:0;z-index:0;overflow:hidden;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #2a1560 0%, transparent 60%),
+      radial-gradient(900px 620px at 85% 15%, #4a1b52 0%, transparent 55%),
+      radial-gradient(900px 700px at 8% 95%, #10204d 0%, transparent 60%),
+      linear-gradient(180deg,#0a0620 0%,#05020f 100%);
+  }
+  .moon{
+    position:absolute;top:7%;right:12%;
+    width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fffbe8,#ffe9a8 55%,#f5c76b);
+    box-shadow:0 0 60px 18px rgba(255,224,150,.30),0 0 130px 55px rgba(255,200,120,.13);
+    opacity:.92;
+    animation:moonPulse 6s ease-in-out infinite;
+  }
+  @keyframes moonPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.05);opacity:1}}
+  .star{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+
+  /* ---------- FLOATING HEARTS ---------- */
+  #hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .float-heart{
+    position:absolute;bottom:-50px;user-select:none;
+    animation:floatUp linear forwards;will-change:transform,opacity;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg) scale(.6);opacity:0}
+    12%{opacity:.75}
+    85%{opacity:.75}
+    100%{transform:translateY(-115vh) rotate(360deg) scale(1.15);opacity:0}
+  }
+
+  /* ---------- ENVELOPE SCENE ---------- */
+  .scene{
+    position:relative;z-index:5;
+    display:flex;flex-direction:column;align-items:center;gap:30px;
+    padding:20px;
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .scene.hide{opacity:0;transform:scale(.85);pointer-events:none}
+
+  .envelope{
+    position:relative;
+    width:min(380px,84vw);
+    aspect-ratio:1.5/1;
+    cursor:pointer;
+    animation:bob 4.5s ease-in-out infinite;
+    filter:drop-shadow(0 26px 50px rgba(234,74,134,.45));
+  }
+  .envelope:focus-visible{outline:2px dashed rgba(255,255,255,.7);outline-offset:12px;border-radius:18px}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-1deg)}
+    50%{transform:translateY(-14px) rotate(1deg)}
+  }
+  .envelope.open{animation:none}
+
+  .env-body{
+    position:absolute;inset:0;z-index:1;border-radius:16px;
+    background:linear-gradient(160deg,#ffb1cf,#ff7aab 45%,#ea4a86);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .env-bottom{
+    position:absolute;inset:0;z-index:3;
+    border-radius:0 0 16px 16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
+    clip-path:polygon(0 100%,50% 38%,100% 100%);
+  }
+  .env-flap{
+    position:absolute;top:0;left:0;width:100%;height:56%;
+    z-index:4;border-radius:16px 16px 0 0;
+    background:linear-gradient(180deg,#ffc2da,#ff8eb8);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;
+    transition:transform .9s cubic-bezier(.34,1.2,.64,1);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .envelope.open .env-flap{transform:rotateX(180deg)}
+
+  .env-seal{
+    position:absolute;left:50%;top:56%;z-index:6;
+    transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ffe7f0,#ff6fa5 60%,#c9336a);
+    box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.45);
+    color:#fff;font-size:20px;
+    transition:opacity .45s ease,transform .45s ease;
+    animation:sealBeat 1.6s ease-in-out infinite;
+  }
+  @keyframes sealBeat{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.45),0 0 0 0 rgba(255,120,170,.55)}50%{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.45),0 0 0 14px rgba(255,120,170,0)}}
+  .envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+
+  .letter{
+    position:absolute;left:6%;right:6%;top:6%;height:80%;z-index:6;
+    border-radius:10px;
+    background:linear-gradient(160deg,#fffdfd,#ffeef6);
+    box-shadow:0 10px 26px rgba(0,0,0,.35);
+    display:grid;place-items:center;font-size:1.7rem;
+    opacity:0;transform:translateY(0);
+    transition:transform .85s cubic-bezier(.34,1.4,.64,1),opacity .5s ease .25s;
+  }
+  .envelope.open .letter{opacity:1;transform:translateY(-72%)}
+
+  .hint{
+    font-size:.95rem;letter-spacing:.02em;color:rgba(255,255,255,.72);
+    text-align:center;animation:glow 2.4s ease-in-out infinite;
+  }
+  .hint span{font-family:'Great Vibes',cursive;font-size:1.25rem;color:#ffb8d5}
+  @keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+
+  /* ---------- CARD ---------- */
+  .card{
+    position:fixed;inset:0;z-index:30;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;overflow-y:auto;
+    opacity:0;pointer-events:none;
+    transition:opacity .7s ease;
+    -webkit-overflow-scrolling:touch;
+  }
+  .card.show{opacity:1;pointer-events:auto}
+  .card-inner{
+    position:relative;width:min(580px,100%);margin:auto;
+    padding:40px 26px 30px;border-radius:28px;text-align:center;
+    background:
+      radial-gradient(620px 300px at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 72%),
+      linear-gradient(165deg,#fff7fb 0%,#ffeaf3 45%,#ffdcec 100%);
+    box-shadow:
+      0 30px 90px rgba(255,90,150,.35),
+      inset 0 0 0 1px rgba(255,255,255,.85),
+      0 0 0 6px rgba(255,255,255,.22);
+    color:#5c2545;
+    transform:translateY(40px) scale(.88);opacity:0;
+    transition:transform .9s cubic-bezier(.2,1.2,.3,1),opacity .7s ease;
+  }
+  .card.show .card-inner{transform:translateY(0) scale(1);opacity:1}
+
+  .ribbon{
+    font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;
+    color:#c0427a;opacity:.85;margin-bottom:6px;
+  }
+  .kh-title{
+    font-family:'Kantumruy Pro',sans-serif;font-weight:600;
+    font-size:clamp(1.7rem,6.2vw,2.7rem);line-height:1.6;
+    background:linear-gradient(90deg,#ff9a3c,#ff5f9e,#ff9a3c);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .en-title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(1.5rem,5.4vw,2.05rem);
+    color:#d4407a;margin-top:2px;line-height:1.35;
+  }
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:20px 8px;color:#f19ab9;font-size:1rem;
+  }
+  .divider::before,.divider::after{
+    content:'';height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,#f5b8cd,transparent);
+  }
+
+  .line{padding:7px 4px;line-height:1.9}
+  .line.kh{
+    font-family:'Kantumruy Pro',sans-serif;font-weight:400;
+    font-size:clamp(1rem,3.9vw,1.12rem);color:#6b2a4c;line-height:2;
+  }
+  .line.en{
+    font-size:clamp(.86rem,3.3vw,.97rem);
+    color:#9a5f7e;font-style:italic;line-height:1.7;
+    padding-bottom:12px;
+  }
+
+  .sign{
+    font-family:'Dancing Script',cursive;font-size:1.75rem;
+    color:#c9336a;margin-top:6px;
+  }
+  .sign-sub{
+    font-size:.9rem;color:#a06a86;margin-top:4px;line-height:1.7;
+  }
+  .flag{font-style:normal}
+
+  .again{
+    margin-top:26px;padding:12px 26px;border:none;border-radius:999px;
+    font-family:'Kantumruy Pro',sans-serif;font-size:.92rem;font-weight:600;
+    color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,#ff7aab,#e8458a);
+    box-shadow:0 12px 26px rgba(232,69,138,.4);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .again:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 34px rgba(232,69,138,.55)}
+  .again:active{transform:scale(.97)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.show{animation:riseIn .8s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ---------- BURST PARTICLES ---------- */
+  .particle{
+    position:fixed;z-index:50;pointer-events:none;
+    animation:pop 1.4s ease-out forwards;
+  }
+  @keyframes pop{
+    0%{transform:translate(-50%,-50%) scale(.3);opacity:1}
+    100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.2) rotate(200deg);opacity:0}
+  }
+
+  @media (max-width:420px){
+    .card-inner{padding:32px 18px 26px;border-radius:22px}
+    .divider{margin:14px 6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NIGHT SKY ===== -->
+<div class="bg" aria-hidden="true">
+  <div class="moon"></div>
+  <div id="stars"></div>
+</div>
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- ===== ENVELOPE ===== -->
+<main class="scene" id="scene">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your New Year wish">
+    <div class="env-body"></div>
+    <div class="letter">💌</div>
+    <div class="env-bottom"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">❤</div>
+  </div>
+  <p class="hint">Tap to open your wish, <span>oun somlanh</span> 💌</p>
+</main>
+
+<!-- ===== THE CARD ===== -->
+<div class="card" id="card">
+  <div class="card-inner">
+    <div class="ribbon reveal">✦ Happy New Year ✦</div>
+
+    <h1 class="kh-title reveal">រីករាយឆ្នាំថ្មី</h1>
+    <p class="en-title reveal">Happy New Year, my Oun Somlanh 💖</p>
+
+    <div class="divider reveal"><span>❦</span></div>
+
+    <p class="line kh reveal">អូនសម្លាញ់ ឆ្នាំថ្មីនេះ បងសូមឱ្យអូនមានសុខភាពល្អ សប្បាយចិត្ត និងសំណាងល្អគ្រប់ពេល។</p>
+    <p class="line en reveal">Happy New Year, honeyyy. May your year be full of good health, laughter, and luck that never runs out.</p>
+
+    <p class="line kh reveal">ទោះបីជាយើងឆ្ងាយគ្នា ប៉ុន្តែបងស្រលាញ់អូនខ្លាំងណាស់។</p>
+    <p class="line en reveal">Distance is only kilometres — my love for you crosses every border. 🇮🇳 ✈️ 🇰🇭</p>
+
+    <p class="line kh reveal">រាល់ថ្ងៃ បងគិតដល់អូន។ រាល់យប់ បងស្រមៃឃើញអូន។</p>
+    <p class="line en reveal">Every morning I think of you, every night I dream of you, darling.</p>
+
+    <p class="line kh reveal">ឆ្នាំថ្មីនេះ សូមឱ្យយើងបានជួបគ្នាឆាប់ៗ ហើយចាប់ដៃគ្នាមិនលែង។</p>
+    <p class="line en reveal">This year, let’s meet soon — and when we finally do, I’m never letting go of your hand.</p>
+
+    <p class="line kh reveal">ស្រលាញ់អូនខ្លាំងណាស់ អូនសម្លាញ់ 💗</p>
+    <p class="line en reveal">I love you, my oun somlanh, my honeyyy, my darling — more than any words can carry.</p>
+
+    <div class="divider reveal"><span>❦</span></div>
+
+    <p class="sign reveal">— Rahul <span class="flag">🇮🇳</span></p>
+    <p class="sign-sub reveal">From India, with all my heart — to Mut Samaryy in Cambodia <span class="flag">🇰🇭</span></p>
+
+    <button class="again reveal" id="again">🔄 Read it again</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- STARS ---------- */
+  const starField = document.getElementById('stars');
+  const starCount = window.innerWidth < 600 ? 90 : 160;
+  for (let i = 0; i < starCount; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = (Math.random() * 2.2 + 0.6).toFixed(1);
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + 's';
+    starField.appendChild(s);
+  }
+
+  /* ---------- FLOATING HEARTS ---------- */
+  const heartsLayer = document.getElementById('hearts');
+  const EMOJIS = ['💖', '💕', '❤️', '💗', '✨', '🌹', '💞'];
+
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'float-heart';
+    h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (11 + Math.random() * 22).toFixed(0) + 'px';
+    const dur = 9 + Math.random() * 10;
+    h.style.animationDuration = dur.toFixed(1) + 's';
+    heartsLayer.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000 + 500);
+  }
+  for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 350);
+  setInterval(spawnHeart, 750);
+
+  /* ---------- HEART BURST ---------- */
+  function burstHearts() {
+    const rect = envelope.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const bits = ['💖', '💕', '❤️', '✨', '💗', '💞', '⭐'];
+
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = bits[Math.floor(Math.random() * bits.length)];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * 240;
+      p.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(0) + 'px');
+      p.style.setProperty('--ty', (Math.sin(angle) * dist).toFixed(0) + 'px');
+      p.style.fontSize = (12 + Math.random() * 18).toFixed(0) + 'px';
+      p.style.animationDelay = (Math.random() * 0.15).toFixed(2) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }
+  }
+
+  /* ---------- OPEN THE CARD ---------- */
+  const scene     = document.getElementById('scene');
+  const envelope  = document.getElementById('envelope');
+  const card      = document.getElementById('card');
+  const againBtn  = document.getElementById('again');
+  let opened = false;
+
+  function revealLines() {
+    const items = card.querySelectorAll('.reveal');
+    items.forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), 380 + i * 190);
+    });
+  }
+
+  function openCard() {
+    if (opened) return;
+    opened = true;
+
+    envelope.classList.add('open');
+    burstHearts();
+
+    setTimeout(() => scene.classList.add('hide'), 700);
+    setTimeout(() => {
+      card.classList.add('show');
+      revealLines();
+    }, 980);
+  }
+
+  envelope.addEventListener('click', openCard);
+  envelope.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCard();
+    }
+  });
+
+  /* ---------- REPLAY ---------- */
+  againBtn.addEventListener('click', function () {
+    card.classList.remove('show');
+    opened = false;
+    setTimeout(() => {
+      scene.classList.remove('hide');
+      envelope.classList.remove('open');
+      card.querySelectorAll('.reveal').forEach(el => el.classList.remove('show'));
+    }, 620);
+  });
+})();
+</script>
+</body>
+</html>
